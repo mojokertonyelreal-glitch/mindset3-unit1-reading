@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Reading Quest</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eef2f7;color:#222}
+.hidden{display:none!important}
+.container{max-width:1400px;margin:auto;padding:20px}
+.card{background:#fff;padding:28px;border-radius:20px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+h1,h2,h3{color:#123a73;margin-bottom:12px;margin-top:0}
+h2{font-size:24px;margin-bottom:24px}
+h3{font-size:18px;margin-bottom:12px;margin-top:20px}
+p{margin:0 0 12px 0;line-height:1.6;font-size:15px}
+ul{margin:12px 0 12px 20px;padding:0}
+li{margin-bottom:8px;line-height:1.6;font-size:15px}
+.subtitle{color:#666;margin-bottom:20px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;margin-bottom:12px}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;background:#123a73;color:#fff;font-weight:bold;cursor:pointer;margin-top:10px}
+.btn:hover{opacity:.9}
+.menu{position:relative}
+#authorBtn{position:absolute;top:20px;right:20px;border:none;background:none;font-size:24px;cursor:pointer}
+.progress{height:10px;background:#dce3ec;border-radius:999px;overflow:hidden;margin-bottom:15px}
+.bar{height:100%;width:0;background:#ffc107;transition:.3s}
+.reading{display:flex;gap:24px}
+.left{flex:3}
+.right{flex:2}
+.passage{background:#f8fafc;border:1px solid #dce3ec;border-radius:14px;padding:20px;line-height:1.8;max-height:70vh;overflow:auto;white-space:pre-line}
+.option{width:100%;padding:16px;text-align:left;border:none;background:#eef3ff;border-radius:12px;margin-bottom:10px;cursor:pointer}
+.option:hover{background:#dce7ff}
+.matching-table{display:grid;gap:14px;margin-top:12px}
+.matching-row{display:grid;grid-template-columns:1fr 240px;gap:12px;align-items:center;padding:16px;background:#f8fafc;border:1px solid #dce3ec;border-radius:16px}
+.matching-left{font-size:15px;line-height:1.65}
+.matching-right select{width:100%;padding:14px;border:1px solid #ccd7e2;border-radius:12px;background:#fff;cursor:pointer}
+.prefix{background:#fff7e6;color:#b45309;padding:2px 6px;border-radius:8px;font-weight:700}
+@media(max-width:900px){.matching-row{grid-template-columns:1fr}}
+.correct{background:#d9f8df!important;border:2px solid #1f8b3f}
+.wrong{background:#ffe2e2!important;border:2px solid #c62828}
+.feedback{margin-top:12px;padding:14px;border-radius:12px}
+.good{background:#ddf8e3;color:#146c2e}
+.bad{background:#ffe2e2;color:#a12727}
+.nav{display:flex;gap:10px;margin-top:20px}
+.nav button{flex:1;padding:14px;border:none;border-radius:12px;font-weight:bold;cursor:pointer}
+.menuBtn{background:#6c757d;color:#fff}
+.prevBtn{background:#adb5bd}
+.nextBtn{background:#123a73;color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;justify-content:center;align-items:center}
+.modal-content{background:#fff;padding:24px;border-radius:20px;max-width:450px;width:90%}
+.close{float:right;border:none;background:none;font-size:20px;cursor:pointer}
+.score{font-size:60px;color:#123a73;font-weight:bold;margin:20px 0}
+.badge{font-size:30px;margin-bottom:20px}
+li{margin-bottom:10px;line-height:1.7}
+@media(max-width:900px){.reading{flex-direction:column}.passage{max-height:none}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div id="cover" class="card">
+<h1>IELTS Reading Quest</h1>
+<p class="subtitle">The World's Most Unusual Towns and Cities</p>
+
+<input id="name" placeholder="Nama Lengkap">
+<input id="kelas" placeholder="Kelas">
+
+<button class="btn" onclick="enterMenu()">ENTER</button>
+</div>
+
+<div id="menu" class="card menu hidden">
+<button id="authorBtn" onclick="author(true)">✨</button>
+
+<h1>Welcome!</h1>
+<p id="student"></p>
+
+<button class="btn" onclick="showPage('tips')">📖 Instructions & Tips</button>
+<button class="btn" onclick="startQuiz()">🚀 Start Learning</button>
+</div>
+
+<div id="tips" class="card hidden">
+<h2>📖 Matching Headings Tips & Tricks</h2>
+
+<h3>Step 1</h3>
+<p>Read all heading options first.</p>
+
+<h3>Step 2</h3>
+<p>Find the main idea of each paragraph.</p>
+<p>Read the first, second, and last sentence carefully because the topic sentence is often located there.</p>
+
+<h3>Step 3</h3>
+<p>Look for paraphrases, not the same words.</p>
+
+<h3>Step 4</h3>
+<p>Pay attention to:</p>
+<ul>
+<li>topic sentence</li>
+<li>repeated ideas</li>
+<li>contrast words</li>
+<li>concluding sentence</li>
+</ul>
+
+<h3>Step 5</h3>
+<p>Eliminate impossible answers.</p>
+
+<h3>❌ Common Mistakes</h3>
+<ul>
+<li>Choosing headings with exactly the same words.</li>
+<li>Focusing only on details.</li>
+<li>Ignoring adjectives and adverbs.</li>
+<li>Matching one sentence instead of the whole paragraph.</li>
+</ul>
+
+<h3>💡 Pro Tip</h3>
+<p>If you are unsure, read:</p>
+<ul>
+<li>the first sentence</li>
+<li>the second sentence</li>
+<li>the last sentence</li>
+</ul>
+
+<button class="btn" onclick="showPage('menu')">← Back to Menu</button>
+</div>
+
+<div id="quiz" class="card hidden">
+
+<div class="progress"><div id="bar" class="bar"></div></div>
+
+<p id="counter"></p><br>
+
+<div class="reading">
+
+<div class="left">
+<h2 id="title"></h2>
+
+<div id="infoBox" style="background:#f0f8ff;padding:14px;border-radius:12px;margin-bottom:12px;font-size:14px;border-left:4px solid #123a73;"></div>
+
+<div id="passage" class="passage"></div>
+
+<h3 id="instruction"></h3>
+
+<div id="options"></div>
+
+<div id="feedback"></div>
+</div>
+
+<div class="right">
+
+</div>
+</div>
+</div>
+
+<div class="nav">
+<button class="menuBtn" onclick="showPage('menu')">🏠 Menu</button>
+<button id="prev" class="prevBtn" onclick="prev()">⬅️ Previous</button>
+<button id="next" class="nextBtn" onclick="next()">➡️ Next</button>
+</div>
+
+</div>
+</div>
+
+<div id="result" class="card hidden">
+<h1>Congratulations!</h1>
+
+<div id="score" class="score"></div>
+<div id="badge" class="badge"></div>
+
+<p id="resultInfo"></p>
+
+<button class="btn" onclick="showPage('menu')">Back to Menu</button>
+</div>
+
+<div id="modal" class="modal hidden">
+<div class="modal-content">
+<button class="close" onclick="author(false)">✕</button>
+
+<h3>✨ About the Author</h3><br>
+
+<p><b>Name:</b><br>Khalif Rahmi Riesta Fauzi, S.Pd</p><br>
+
+<p><b>Institution:</b><br>SMA Progresif Bumi Shalawat</p>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+const questions=[
+
+{
+title:"Mission 1 - Auroville",
+instruction:"Choose the best heading.",
+passage:`In today's world of conflict, greed and constant struggles for power, Auroville – the 'City of Dawn' – was planned and built to create the ultimate model of unity, peace and harmony. It has no government, no one owns any property and money rarely changes hands.There is no leader and rules do not exist. While most experiments at creating the perfect city do not meet the success, the majority of Auroville's residents believe their city to be an exception. Although critics point to rising crime rates, many residents continue to believe in its utopian dream, still following its path towards a better world.`,
+options:[
+"The reason why attempts to create the perfect city always fail",
+"An urban ideal designed for an imperfect world",
+"A conflict between reality and imitation"
+],
+answer:1,
+feedback:"The paragraph focuses on an ideal city designed to promote peace and harmony despite an imperfect world.",
+additionalInfo:"💡 When choosing a heading for a paragraph, focus on identifying its main idea, which is often expressed in the topic sentence. The topic sentence may appear at the beginning, middle, or end of the paragraph, although some paragraphs do not have a clear topic sentence at all. In such cases, you need to read the entire paragraph carefully to understand the overall message before selecting the most appropriate heading. Now read the paragraph"
+},
+
+{
+title:"Mission 2 - Longyearbyen",
+instruction:"Choose the best heading.",
+passage:`Longyearbyen, Spitsbergen, in the Svalbard Archipelago of Norway, holds the record for being the furthest north city in the world, boasting the world’s most northerly school, airport and university. But what really sets it apart is that it can also lay claim to some of the world’s strangest rules. In Longyearbyen, for example, it has been forbidden to die since 1950, the year in which scientists discovered that bodies simply cannot decompose there – the cold is too extreme. To this day, anyone found ill or dying is not given the chance to pass away, and is instead immediately taken by airplane or ship to another part of Norway so that they can die and be buried safely. But it doesn’t end there. Aside from prohibiting death, there are more peculiar rules and freedoms in Longyearbyen. Residents are permitted to openly walk the streets with high-powered guns (there are 3,000 polar bears living locally). At the same time, no one is allowed to own any cats, which are forbidden because they are a danger to the bird population.`,
+options:[
+"An unwelcoming place to die",
+"A city at the top of the world",
+"An unusual approach to regulation"
+],
+answer:2,
+feedback:"The paragraph focuses mainly on unusual regulations rather than its location.",
+additionalInfo:"💡 The heading you choose will probably not use the same words as those in the paragraph, but will paraphrase the ideas.Be careful: sometimes the first sentence of a paragraph seems to fit entirely with one particular heading. However, don't be caught out — you still need to check by reading the whole paragraph."
+},
+
+{
+title:"Mission 3 - Marloth Park",
+instruction:"Choose the best heading.",
+passage:`Despite the fact the town of Marloth Park is close to the Kruger National Park, one of the largest game reserves in Africa, and despite the constant threat of visits from wild animals such as lions and hippopotamuses, its anxious residents are not allowed to build fences around their houses to keep out their neighbours.In fact the only fence permitted in the town was built by the local authority, interestingly, with the aim of keeping humans out of the park, rather than containing the animals inside. Consequently, it is not unusual to see giraffes or elephants causing traffic jams, for example, and even predator attacks on humans are unnervingly common – a lion was recently said to have mauled and eaten an escaping burglar. Yet even after this, while some residents then called for all lions to be rounded up and shot, others suggested that they be allowed to walk the thoroughfares as a type of crime control, after an increase in the number of burglaries. Everywhere in Marloth Park, a wary understanding exists between man and beast.`,
+options:[
+"An unusual approach to regulation",
+"Dealing with the occasional dangers of the wild",
+"Where humans and animals cautiously co-exist"
+],
+answer:2,
+feedback:"The paragraph is mainly about humans and animals living together carefully.",
+additionalInfo:"💡 Pay particular attention to adjectives and adverbs in headings and texts, as they may help you eliminate an incorrect heading immediately."
+},
+
+{
+title:"Mission 4 - Hallstatt",
+instruction:"Choose the best heading.",
+passage:`The real Hallstatt is in Austria and is proud to be a traditional UNESCO* World Heritage Site. The Chinese Hallstatt is a carbon copy, built in Guangdong province, China, by a millionaire who sponsored the construction of the imitation town. It cost approximately $940 million to build, and looks exactly like the real Hallstatt, all the way down to its wooden houses, its narrow streets, and its funicular railway. When the residents of Austria's Hallstatt (including the mayor) were invited to visit it, they expressed pride that their town was considered so improbably beautiful that it had been reproduced in its entirety, but they still had cause for complaint. Originally, the Chinese company had promised to meet with the Austrian residents to confirm that they were happy for their homes to be copied; instead, they simply sent their employees to Austria to take photos, and they returned home to China without speaking to a single resident of the original Hallstatt.`,
+options:[
+"A conflict between reality and imitation",
+"The importance of official recognition",
+"The result of encouraging wider investment"
+],
+answer:0,
+feedback:"The paragraph focuses on the tension created by copying the original town.",
+additionalInfo:"💡 Some paragraphs have no clear topic sentence. Therefore, you have to read the entire paragraph carefully and identify the overall main idea before choosing the most suitable heading."
+},
+
+{
+title:"Mission 5 - Prefixes",
+instruction:"Match each highlighted word with the correct prefix.",
+passage:``,
+type:"matching",
+leftItems:[
+  {label:"1", text:"The city became <strong><span class=\"prefix\">over</span>populated</strong> after many people moved there."},
+  {label:"2", text:"The villagers were <strong><span class=\"prefix\">fore</span>warned</strong> about the coming storm."},
+  {label:"3", text:"Many tourists <strong><span class=\"prefix\">mis</span>understand</strong> local customs."},
+  {label:"4", text:"Some children are <strong><span class=\"prefix\">under</span>fed</strong> because of poverty."},
+  {label:"5", text:"The report contained <strong><span class=\"prefix\">in</span>accurate</strong> information."}
+],
+matchOptions:[
+  {value:"a", label:"a. not given enough food to stay healthy"},
+  {value:"b", label:"b. having too many people living in a place"},
+  {value:"c", label:"c. warned in advance about something"},
+  {value:"d", label:"d. understand something incorrectly"},
+  {value:"e", label:"e. too little / not enough"},
+  {value:"f", label:"f. not correct or not exact"}
+],
+answers:["b","c","d","a","f"],
+feedback:"Great! You identified the prefixes correctly.",
+additionalInfo:"A prefix is a group of letters added to the beginning of a word to change its meaning. Understanding common prefixes such as <strong>un-</strong> (not), <strong>re-</strong> (again), and <strong>mis-</strong> (wrongly) helps readers infer word meanings, recognize paraphrased ideas, and choose the most suitable heading.",
+},
+
+{
+title:"Mission 6 - CAHOKIA",
+  instruction:"Match each paragraph with the correct heading.",
+  passage:`List of Headings:
+i. The benefits of collaboration
+ii. A forerunner of the modern metropolis
+iii. A period of intense activity and plans completed
+iv. A clear contrast between then and now
+v. The rise and mysterious decline of Cahokia
+vi. An archaeological theory to explain Cahokia's development
+vii. The light and dark of archaeological finds
+viii. A city completely unlike any of its contemporaries`,
+  type:"matching",
+  leftItems:[
+    {label:"A", text:`A thousand years ago, the Mississippians, a diverse group of Native Americans who lived in the area which is today known as the south-eastern United States, took a small village on the Mississippi River and turned it into one of the world's first great urban centres. Cahokia, as it has been called by archaeologists, became as large as London was in the 11th century, and some would argue that it was just as forward-looking and prosperous as its European equivalents. Sophisticated, cosmopolitan and ahead of its time, Cahokia was at the heart of ancient society in North America; an ancestor of today's capital cities.`},
+    {label:"B", text:`In one respect in particular, Cahokia was quite unusual compared to other cities around at the same time. Archaeologists working on the site have found enough evidence over the past fifty years to conclude that, at a certain time, around 35% of the population were not from Cahokia at all; it seems that many of the tribes that lived all along the Mississippi River at some point began to relocate to Cahokia. These researchers have been unable to find more than a handful of other examples of such relocation of tribes, but they do know that something about Cahokia attracted thousands of people to this regional centre. And that, they postulated, appears to have been thanks to a small group of planners who one day decided to redesign the entire village.`},
+    {label:"C", text:`After the redesigns of the village were put in place, the Native Americans at Cahokia worked with tireless determination to carry them out. Over the course of a few decades, they transported huge volumes of soil from the nearby countryside to create 120 huge mounds of earth, the biggest of which rose to one hundred feet. On top of these, they built a vast urban environment, complete with a vibrant town centre, municipal buildings, and a fifty-acre plaza at the foot of the biggest mound. What makes it even more impressive to our modern imaginations is that, with no machinery then, they used their bare hands and woven baskets to dig up and carry the soil from the surrounding regions back to their city-in-waiting. Eventually, after these efforts, the vision of the city planners was fulfilled, but even they could not have predicted how popular Cahokia would become.`},
+    {label:"D", text:`From this period on, Cahokia was alive with intense activity, and grew in size every year, partly because of the co-operation between the residents. While the men busied themselves with manual work, like constructing new buildings, or hunting and fishing in the forests and rivers within a day's walk of the city, the women made sure that the fields stayed healthy and grew crops, and the homes were kept clean.
+
+In many ways, it seems to have been the ideal place to live, and one with an exciting and prosperous future ahead of it. And yet, having become a major population centre around AD 1050, by 1350 it had been almost completely abandoned. Somewhere in the course of 300 years, something happened to Cahokia to cause this, but it is an enigma that even archaeologists or historians themselves struggle to resolve.`},
+    {label:"E", text:`This rather curious state of affairs exists today because researchers have never found a single piece of evidence that can conclusively explain why the residents left. Academics who have studied other Native American sites have always found weapons of war buried deep underground. And yet, the bows, arrows and swords that littered the ground at these other sites were nowhere to be seen at Cahokia.
+
+Other factors, such as disease or colonisation from European invasion, do not seem to be possible in this case, as common as they were elsewhere at that time. The absence of definitive theories as to Cahokia's decline is highly unusual, but then again, Cahokia was no ordinary city and perhaps comparisons with other urban centres of the time cannot be made.`},
+    {label:"F", text:`While academics remain bemused as to why the residents fled the city, we can still marvel at the individual artefacts that archaeologists have discovered: the jewellery worn, the pots used to cook in, the small workshop at the base of one of the mounds.
+
+That said, there is also a more unpleasant side to their investigations. Human sacrifice, it seems, was a common fact of life in Cahokia; even if we cannot be sure whether this was for religious or for other reasons, we can have no doubt that it happened frequently. The bodies of hundreds of people, mostly young women, have been found buried in mass graves, and the way in which they died was often horrific. A sombre reminder that even 'advanced' city states had their shadowy sides.`}
+  ],
+  matchOptions:[
+    {value:"a", label:"i. The benefits of collaboration"},
+    {value:"b", label:"ii. A forerunner of the modern metropolis"},
+    {value:"c", label:"iii. A period of intense activity and plans completed"},
+    {value:"d", label:"iv. A clear contrast between then and now"},
+    {value:"e", label:"v. The rise and mysterious decline of Cahokia"},
+    {value:"f", label:"vi. An archaeological theory to explain Cahokia's development"},
+    {value:"g", label:"vii. The light and dark of archaeological finds"},
+    {value:"h", label:"viii. A city completely unlike any of its contemporaries"}
+  ],
+  answers:["b","f","c","e","h","g"],
+  matchPrompt:"Select heading",
+  feedback:"Well done! You matched each paragraph to the correct heading."
+
+}
+];
+
+let current = 0;
+let student = {};
+let answered = [];
+const nameInput = document.getElementById("name");
+const kelasInput = document.getElementById("kelas");
+const studentLabel = document.getElementById("student");
+const titleEl = document.getElementById("title");
+const instructionEl = document.getElementById("instruction");
+const passageEl = document.getElementById("passage");
+const counterEl = document.getElementById("counter");
+const barEl = document.getElementById("bar");
+const optionsEl = document.getElementById("options");
+const feedbackEl = document.getElementById("feedback");
+const scoreEl = document.getElementById("score");
+const badgeEl = document.getElementById("badge");
+const resultInfoEl = document.getElementById("resultInfo");
+const sheetUrlInput = document.getElementById("sheetUrl");
+const modalEl = document.getElementById("modal");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+
+function hideAll(){
+  ["cover","menu","tips","quiz","result"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  modalEl.classList.add("hidden");
+}
+
+function showPage(id){
+  hideAll();
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function enterMenu(){
+  const n = nameInput.value.trim();
+  const k = kelasInput.value.trim();
+
+  if(!n || !k){
+    alert("Silakan isi nama dan kelas.");
+    return;
+  }
+
+  student = {name: n, kelas: k};
+  studentLabel.innerText = `${n} • ${k}`;
+
+  showPage("menu");
+}
+
+function startQuiz(){
+  current = 0;
+  answered = new Array(questions.length).fill(false);
+  loadQuestion();
+  showPage("quiz");
+}
+
+function loadQuestion(){
+  const q = questions[current];
+
+  titleEl.innerText = q.title;
+  instructionEl.innerText = q.instruction;
+  passageEl.innerText = q.passage;
+
+  counterEl.innerText = `Question ${current + 1} of ${questions.length}`;
+  barEl.style.width = `${((current + 1) / questions.length) * 100}%`;
+
+  optionsEl.innerHTML = "";
+  feedbackEl.innerHTML = "";
+
+  const infoBox = document.getElementById("infoBox");
+  const additional = q.additionalInfo || "";
+  if(additional.trim()){
+    infoBox.innerHTML = additional
+      .split(/\r?\n\r?\n/)
+      .filter(p => p.trim())
+      .map(p => `<p><em>${p.trim()}</em></p>`)
+      .join("");
+    infoBox.style.display = "block";
+  } else {
+    infoBox.innerHTML = "";
+    infoBox.style.display = "none";
+  }
+
+  if (q.passageHTML) {
+    passageEl.innerHTML = q.passageHTML;
+  } else {
+    passageEl.textContent = q.passage;
+  }
+
+  if(q.type === "matching"){
+    renderMatching(q);
+  } else {
+    q.options.forEach((o, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "option";
+      b.innerText = o;
+      b.onclick = () => check(i);
+      optionsEl.appendChild(b);
+    });
+  }
+
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = !answered[current];
+}
+
+function renderMatching(q){
+  q.userMatches = q.userMatches || Array(q.leftItems.length).fill("");
+  const choices = q.matchOptions || (q.prefixOptions || []).map(prefix => ({value: prefix, label: prefix}));
+  const promptText = q.matchPrompt || (q.matchOptions ? "Select meaning" : "Select prefix");
+
+  const table = document.createElement("div");
+  table.className = "matching-table";
+
+  q.leftItems.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "matching-row";
+
+    const label = document.createElement("div");
+    label.className = "matching-left";
+    label.innerHTML = `<strong>${item.label}</strong> ${item.text}`;
+
+    const selectWrap = document.createElement("div");
+    selectWrap.className = "matching-right";
+    const select = document.createElement("select");
+    select.innerHTML = `<option value="">${promptText}</option>` +
+      choices.map(option => `<option value="${option.value}">${option.label}</option>`).join("");
+    select.value = q.userMatches[index];
+    select.onchange = () => {
+      q.userMatches[index] = select.value;
+      const allFilled = q.userMatches.every(v => v);
+      if(allFilled){
+        const correct = q.userMatches.every((value, i) => value === q.answers[i]);
+        if(correct){
+          answered[current] = true;
+          feedbackEl.innerHTML = `<div class="feedback good">✅ Correct!<br><br>${q.feedback}</div>`;
+          nextBtn.disabled = false;
+        } else {
+          answered[current] = false;
+          feedbackEl.innerHTML = `<div class="feedback bad">❌ Some matches are not correct yet. Try again.</div>`;
+          nextBtn.disabled = true;
+        }
+      } else {
+        answered[current] = false;
+        feedbackEl.innerHTML = "";
+        nextBtn.disabled = true;
+      }
+    };
+
+    selectWrap.appendChild(select);
+    row.appendChild(label);
+    row.appendChild(selectWrap);
+    table.appendChild(row);
+  });
+
+  optionsEl.appendChild(table);
+}
+
+function check(selected){
+  const q = questions[current];
+  const btns = optionsEl.querySelectorAll(".option");
+
+  btns.forEach(b => b.classList.remove("correct", "wrong"));
+
+  if(selected === q.answer){
+    answered[current] = true;
+    btns[selected].classList.add("correct");
+    feedbackEl.innerHTML = `<div class="feedback good">✅ Correct!<br><br>${q.feedback}</div>`;
+    nextBtn.disabled = false;
+  } else {
+    btns[selected].classList.add("wrong");
+    feedbackEl.innerHTML = `<div class="feedback bad">❌ Incorrect. Read the passage again and try another answer.</div>`;
+  }
+}
+
+function prev(){
+  if(current > 0){
+    current--;
+    loadQuestion();
+  }
+}
+
+function next(){
+  if(!answered[current]) return;
+
+  if(current < questions.length - 1){
+    current++;
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult(){
+  showPage("result");
+
+  const total = answered.filter(Boolean).length;
+  const score = Math.round((total / questions.length) * 100);
+
+  scoreEl.innerText = score + "%";
+  resultInfoEl.innerText = `${student.name} • ${student.kelas}`;
+
+  let badge = "";
+  if(score === 100) badge = "🏆 Matching Headings Master";
+  else if(score >= 85) badge = "🥇 Reading Strategist";
+  else if(score >= 70) badge = "🥈 Developing Reader";
+  else badge = "📚 Keep Practicing";
+
+  badgeEl.innerText = badge;
+}
+
+function author(show){
+  modalEl.classList.toggle("hidden", !show);
+}
+
+function sendToGoogleSheet(){
+  const sheetUrl = sheetUrlInput.value.trim();
+  if(!sheetUrl){
+    alert("Masukkan URL Google Sheets Web App terlebih dahulu.");
+    return;
+  }
+
+  const payload = {
+    name: student.name,
+    class: student.kelas,
+    score: scoreEl.innerText,
+    date: new Date().toISOString()
+  };
+
+  fetch(sheetUrl, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(payload)
+  })
+    .then(response => {
+      if(!response.ok) throw new Error(`Server returned ${response.status}`);
+      return response.text();
+    })
+    .then(() => alert("Hasil siswa berhasil dikirim ke Google Sheet."))
+    .catch(error => {
+      console.error(error);
+      alert("Gagal mengirim hasil. Pastikan URL Google Sheets Web App benar dan dapat menerima POST JSON.");
+    });
+}
+
+function downloadCSV(){
+  const safe = text => `"${text.replace(/"/g, '""')}"`;
+  const csv = [
+    ["Name", "Class", "Score"],
+    [student.name, student.kelas, scoreEl.innerText]
+  ].map(row => row.map(safe).join(",")).join("\n");
+
+  const blob = new Blob([csv], {type: "text/csv"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${student.name.replace(/\s+/g, "_")}_result.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 100);
+}
+
+</script>
+
+</body>
+</html>
+```
